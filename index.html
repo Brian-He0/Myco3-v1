@@ -103,3 +103,723 @@
     }
 
     .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      padding: 18px;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      letter-spacing: 0.02em;
+    }
+
+    .icon-btn {
+      background: none;
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 11px;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+
+    /* 1. 공부 탭 - 명언 */
+    .quote-text {
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--text-primary);
+      font-weight: 300;
+    }
+    .quote-author {
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* 1. 공부 탭 - 목표 출첵 */
+    .goal-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .goal-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .goal-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+    }
+    .check-circle {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 1px solid #d4d4d8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      color: transparent;
+    }
+    .goal-item.checked .check-circle {
+      background-color: var(--accent-green);
+      border-color: var(--accent-green);
+      color: #ffffff;
+    }
+    .goal-item.checked .goal-name {
+      color: var(--text-muted);
+      text-decoration: line-through;
+    }
+
+    /* 1. 공부 탭 - 큰 달력 */
+    .calendar-nav {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 16px;
+    }
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      text-align: center;
+    }
+    .cal-day-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      padding-bottom: 6px;
+    }
+    .cal-cell {
+      aspect-ratio: 1 / 1.15;
+      border: 1px solid #f4f4f5;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 2px;
+      cursor: pointer;
+      background: #ffffff;
+    }
+    .cal-cell:hover {
+      border-color: var(--text-primary);
+    }
+    .cal-cell.today {
+      border: 1px solid var(--text-primary);
+    }
+    .cal-date {
+      font-size: 13px;
+    }
+    .cal-hours {
+      font-size: 10px;
+      color: #16a34a;
+      background: var(--accent-green-bg);
+      padding: 1px 5px;
+      border-radius: 6px;
+    }
+
+    /* 1. 공부 탭 - 리포트 요약 */
+    .report-tabs {
+      display: flex;
+      gap: 6px;
+    }
+    .report-tab {
+      font-size: 11px;
+      padding: 3px 9px;
+      border-radius: 12px;
+      border: 1px solid var(--border-light);
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+    .report-tab.active {
+      background: var(--text-primary);
+      color: #ffffff;
+      border-color: var(--text-primary);
+    }
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .stat-box {
+      padding: 12px 10px;
+      background: var(--bg-main);
+      border-radius: 10px;
+      text-align: center;
+    }
+    .stat-label {
+      font-size: 11px;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+    }
+    .stat-val {
+      font-size: 17px;
+      color: var(--text-primary);
+    }
+    .stat-diff {
+      font-size: 10px;
+      color: #16a34a;
+      margin-top: 2px;
+    }
+    .chart-placeholder {
+      height: 110px;
+      border-top: 1px dashed var(--border-light);
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-around;
+      padding-top: 16px;
+    }
+    .bar-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      width: 24px;
+    }
+    .bar {
+      width: 10px;
+      background: #27272a;
+      border-radius: 4px;
+    }
+    .bar-label {
+      font-size: 10px;
+      color: var(--text-muted);
+    }
+
+    /* 2. 일정 탭 - 0~24시 30분 단위 시간표 */
+    .schedule-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-dark {
+      background: var(--nav-bg);
+      color: #ffffff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .timetable-wrapper {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .timetable-header {
+      display: grid;
+      grid-template-columns: 44px repeat(7, 1fr);
+      border-bottom: 1px solid var(--border-light);
+      background: #fafafa;
+      text-align: center;
+      font-size: 11px;
+      padding: 8px 0;
+      color: var(--text-secondary);
+    }
+    .timetable-scroll {
+      max-height: 460px;
+      overflow-y: auto;
+      position: relative;
+    }
+    .time-row {
+      display: grid;
+      grid-template-columns: 44px repeat(7, 1fr);
+      height: 22px;
+      border-bottom: 1px solid #f4f4f5;
+    }
+    .time-row.hour-mark {
+      border-bottom: 1px solid #e4e4e7;
+    }
+    .time-label {
+      font-size: 10px;
+      color: var(--text-muted);
+      text-align: right;
+      padding-right: 6px;
+      transform: translateY(-6px);
+    }
+    .time-slot {
+      border-left: 1px solid #f4f4f5;
+      position: relative;
+    }
+    .block-item {
+      position: absolute;
+      left: 1px;
+      right: 1px;
+      border-radius: 4px;
+      padding: 3px 4px;
+      font-size: 9px;
+      line-height: 1.2;
+      color: #27272a;
+      z-index: 2;
+      overflow: hidden;
+    }
+
+    /* 3. 설정 탭 */
+    .setting-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 0;
+      border-bottom: 1px solid #f4f4f5;
+      font-size: 14px;
+    }
+    .setting-row:last-child {
+      border-bottom: none;
+    }
+    .setting-desc {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .toggle-pill {
+      width: 40px;
+      height: 22px;
+      background: #e4e4e7;
+      border-radius: 20px;
+      position: relative;
+      cursor: pointer;
+    }
+    .toggle-pill::after {
+      content: "";
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      background: #ffffff;
+      border-radius: 50%;
+      top: 3px;
+      left: 3px;
+    }
+
+    /* 하단 다크 내비게이션 바 */
+    nav.bottom-bar {
+      background-color: var(--nav-bg);
+      height: 64px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid #262626;
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+    .nav-btn {
+      background: none;
+      border: none;
+      color: var(--nav-text-inactive);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+      transition: color 0.2s;
+    }
+    .nav-btn.active {
+      color: var(--nav-text-active);
+    }
+    .nav-icon {
+      font-size: 16px;
+      font-weight: 200;
+    }
+    .nav-label {
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      font-weight: 300;
+    }
+
+    /* 날짜 클릭 시 일일 기록 모달 */
+    .modal-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      display: none;
+      align-items: flex-end;
+      z-index: 50;
+    }
+    .modal-backdrop.open {
+      display: flex;
+    }
+    .modal-sheet {
+      width: 100%;
+      background: #ffffff;
+      border-top-left-radius: 20px;
+      border-top-right-radius: 20px;
+      padding: 22px 20px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .input-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .field-box {
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+    .field-box label {
+      display: block;
+      font-size: 10px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+    .field-box input, textarea {
+      width: 100%;
+      border: none;
+      outline: none;
+      font-size: 13px;
+      background: transparent;
+      color: var(--text-primary);
+    }
+    textarea {
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 10px;
+      height: 76px;
+      resize: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header>
+      <div class="brand-title">ARCHIVES</div>
+      <div class="dday-badge">D - 118</div>
+    </header>
+
+    <main>
+      <!-- 1. 공부 탭 -->
+      <section id="tab-study" class="tab-view active">
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">TODAY'S QUOTE</span>
+            <button class="icon-btn" onclick="nextQuote()">새로고침 ↻</button>
+          </div>
+          <p class="quote-text" id="quote-text">“성공은 매일 반복한 작은 노력들의 합이다.”</p>
+          <p class="quote-author" id="quote-author">— Robert Collier</p>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">DAILY GOALS · 출석체크</span>
+            <button class="icon-btn">+ 목표 추가</button>
+          </div>
+          <div class="goal-list">
+            <div class="goal-item checked" onclick="this.classList.toggle('checked')">
+              <div class="goal-left">
+                <span class="check-circle">✓</span>
+                <span class="goal-name">06:30 기상 인증</span>
+              </div>
+              <span class="num" style="font-size:11px; color:#16a34a;">완료</span>
+            </div>
+            <div class="goal-item checked" onclick="this.classList.toggle('checked')">
+              <div class="goal-left">
+                <span class="check-circle">✓</span>
+                <span class="goal-name">국어 비문학 3지문 분석</span>
+              </div>
+              <span class="num" style="font-size:11px; color:#16a34a;">완료</span>
+            </div>
+            <div class="goal-item" onclick="this.classList.toggle('checked')">
+              <div class="goal-left">
+                <span class="check-circle">✓</span>
+                <span class="goal-name">수학 기출 킬러 문항 오답노트</span>
+              </div>
+              <span class="num" style="font-size:11px; color:#a1a1aa;">미완료</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="calendar-nav">
+              <span style="cursor:pointer; color:#a1a1aa;">‹</span>
+              <span class="num">2026. 12</span>
+              <span style="cursor:pointer; color:#a1a1aa;">›</span>
+            </div>
+            <span class="card-title">날짜를 눌러 기록</span>
+          </div>
+          <div class="calendar-grid" id="calendar-grid">
+            <div class="cal-day-label">일</div>
+            <div class="cal-day-label">월</div>
+            <div class="cal-day-label">화</div>
+            <div class="cal-day-label">수</div>
+            <div class="cal-day-label">목</div>
+            <div class="cal-day-label">금</div>
+            <div class="cal-day-label">토</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">STUDY REPORT</span>
+            <div class="report-tabs">
+              <span class="report-tab active">일주일 리포트</span>
+              <span class="report-tab">한달 리포트</span>
+            </div>
+          </div>
+          <div class="stat-row">
+            <div class="stat-box">
+              <div class="stat-label">평균 순공</div>
+              <div class="stat-val num">9h 40m</div>
+              <div class="stat-diff num">+45m ▲</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">평균 기상</div>
+              <div class="stat-val num">06:35</div>
+              <div class="stat-diff num">일정함</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">일일 만족도</div>
+              <div class="stat-val num">4.3 / 5</div>
+              <div class="stat-diff num">+0.4 ▲</div>
+            </div>
+          </div>
+          <div class="chart-placeholder">
+            <div class="bar-wrap"><div class="bar" style="height:64px;"></div><span class="bar-label">월</span></div>
+            <div class="bar-wrap"><div class="bar" style="height:76px;"></div><span class="bar-label">화</span></div>
+            <div class="bar-wrap"><div class="bar" style="height:54px;"></div><span class="bar-label">수</span></div>
+            <div class="bar-wrap"><div class="bar" style="height:82px;"></div><span class="bar-label">목</span></div>
+            <div class="bar-wrap"><div class="bar" style="height:70px;"></div><span class="bar-label">금</span></div>
+            <div class="bar-wrap"><div class="bar" style="height:88px;"></div><span class="bar-label">토</span></div>
+            <div class="bar-wrap"><div class="bar" style="height:46px; background:#a1a1aa;"></div><span class="bar-label">일</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. 일정 탭 -->
+      <section id="tab-schedule" class="tab-view">
+        <div class="schedule-controls">
+          <div>
+            <div style="font-size:15px;">주간 시간표</div>
+            <div style="font-size:11px; color:var(--text-muted);">00:00 – 24:00 · 30분 단위</div>
+          </div>
+          <div style="display:flex; gap:6px;">
+            <button class="icon-btn" style="background:#fff;">시간표 다운로드 ↓</button>
+            <button class="btn-dark">+ 일정 등록</button>
+          </div>
+        </div>
+
+        <div style="display:flex; gap:8px; flex-wrap:wrap; font-size:11px;">
+          <span style="background:#e0f2fe; padding:3px 9px; border-radius:12px;">● 수학 단과</span>
+          <span style="background:#fce7f3; padding:3px 9px; border-radius:12px;">● 국어 현강</span>
+          <span style="background:#dcfce7; padding:3px 9px; border-radius:12px;">● 관리형 독서실</span>
+          <span style="background:#fef3c7; padding:3px 9px; border-radius:12px;">● 영어 클리닉</span>
+        </div>
+
+        <div class="timetable-wrapper">
+          <div class="timetable-header">
+            <div></div>
+            <div>월</div><div>화</div><div>수</div><div>목</div><div>금</div><div>토</div><div>일</div>
+          </div>
+          <div class="timetable-scroll" id="timetable-body"></div>
+        </div>
+      </section>
+
+      <!-- 3. 설정 탭 -->
+      <section id="tab-settings" class="tab-view">
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">EXAM & DISPLAY</span>
+          </div>
+          <div class="setting-row">
+            <div>
+              <div>목표 시험 D-Day 설정</div>
+              <div class="setting-desc">2027학년도 대학수학능력시험</div>
+            </div>
+            <button class="icon-btn">변경</button>
+          </div>
+          <div class="setting-row">
+            <div>
+              <div>시간표 표시 구간 축소</div>
+              <div class="setting-desc">00~24시 전체 대신 주요 학습 시간만 보기</div>
+            </div>
+            <div class="toggle-pill"></div>
+          </div>
+          <div class="setting-row">
+            <div>
+              <div>다크 모드</div>
+              <div class="setting-desc">야간 독서실 환경용 어두운 테마</div>
+            </div>
+            <div class="toggle-pill"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">DATA & AI</span>
+          </div>
+          <div class="setting-row">
+            <div>
+              <div>Gemini API 키 연동</div>
+              <div class="setting-desc">주간/월간 AI 학습 피드백 활성화</div>
+            </div>
+            <button class="icon-btn">키 입력</button>
+          </div>
+          <div class="setting-row">
+            <div>
+              <div>학습 기록 백업 및 복원</div>
+              <div class="setting-desc">JSON 파일 내보내기 / 가져오기</div>
+            </div>
+            <div style="display:flex; gap:6px;">
+              <button class="icon-btn">백업</button>
+              <button class="icon-btn">복원</button>
+            </div>
+          </div>
+          <div class="setting-row">
+            <div>
+              <div style="color:#ef4444;">전체 데이터 초기화</div>
+              <div class="setting-desc">모든 공부 기록과 시간표를 비웁니다</div>
+            </div>
+            <button class="icon-btn" style="color:#ef4444;">초기화</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-bar">
+      <button class="nav-btn active" onclick="switchTab('study', this)">
+        <span class="nav-icon">◫</span>
+        <span class="nav-label">공부</span>
+      </button>
+      <button class="nav-btn" onclick="switchTab('schedule', this)">
+        <span class="nav-icon">⊞</span>
+        <span class="nav-label">일정</span>
+      </button>
+      <button class="nav-btn" onclick="switchTab('settings', this)">
+        <span class="nav-icon">⚙</span>
+        <span class="nav-label">설정</span>
+      </button>
+    </nav>
+
+    <div id="day-modal" class="modal-backdrop" onclick="if(event.target===this) closeModal()">
+      <div class="modal-sheet">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <span class="num" id="modal-date-title" style="font-size:16px;">2026. 12. 17</span>
+          <button class="icon-btn" onclick="closeModal()">닫기</button>
+        </div>
+        <div class="input-grid">
+          <div class="field-box">
+            <label>기상 시각</label>
+            <input type="text" class="num" value="06:30" readonly />
+          </div>
+          <div class="field-box">
+            <label>취침 시각</label>
+            <input type="text" class="num" value="01:10" readonly />
+          </div>
+          <div class="field-box">
+            <label>순공 시간</label>
+            <input type="text" class="num" value="10h 20m" readonly />
+          </div>
+        </div>
+        <div class="field-box">
+          <label>일일 만족도</label>
+          <div style="display:flex; gap:8px; font-size:13px; padding-top:2px;">
+            <span>★ ★ ★ ★ ☆</span>
+            <span class="num" style="color:var(--text-muted);">(4.0 / 5.0)</span>
+          </div>
+        </div>
+        <div>
+          <div style="font-size:11px; color:var(--text-muted); margin-bottom:6px;">일일 성찰문</div>
+          <textarea readonly>오전 비문학 집중도가 좋았다. 저녁 식사 후 졸음이 와서 20분 쪽잠 후 수학 기출 마무리함.</textarea>
+        </div>
+        <button class="btn-dark" style="width:100%; padding:12px;" onclick="closeModal()">저장하기</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const quotes = [
+      { text: "“성공은 매일 반복한 작은 노력들의 합이다.”", author: "— Robert Collier" },
+      { text: "“지금 흘린 침은 내일 흘릴 눈물이 된다.”", author: "— Harvard Library" },
+      { text: "“속도보다 중요한 것은 멈추지 않는 방향이다.”", author: "— Study Archives" }
+    ];
+    let quoteIdx = 0;
+    function nextQuote() {
+      quoteIdx = (quoteIdx + 1) % quotes.length;
+      document.getElementById('quote-text').textContent = quotes[quoteIdx].text;
+      document.getElementById('quote-author').textContent = quotes[quoteIdx].author;
+    }
+
+    function switchTab(tabName, btn) {
+      document.querySelectorAll('.tab-view').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
+      document.getElementById('tab-' + tabName).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    const calGrid = document.getElementById('calendar-grid');
+    const sampleHours = { 3: '9h', 4: '10h', 5: '8.5h', 8: '11h', 9: '9.5h', 10: '10h', 12: '7h', 15: '10.5h', 16: '9h', 17: '10h' };
+    for (let i = 0; i < 2; i++) {
+      calGrid.appendChild(document.createElement('div'));
+    }
+    for (let d = 1; d <= 31; d++) {
+      const cell = document.createElement('div');
+      cell.className = 'cal-cell' + (d === 17 ? ' today' : '');
+      cell.innerHTML = `
+        <span class="cal-date num">${d}</span>
+        ${sampleHours[d] ? `<span class="cal-hours num">${sampleHours[d]}</span>` : '<span></span>'}
+      `;
+      cell.onclick = () => {
+        document.getElementById('modal-date-title').textContent = `2026. 12. ${String(d).padStart(2, '0')}`;
+        document.getElementById('day-modal').classList.add('open');
+      };
+      calGrid.appendChild(cell);
+    }
+
+    function closeModal() {
+      document.getElementById('day-modal').classList.remove('open');
+    }
+
+    const ttBody = document.getElementById('timetable-body');
+    for (let slot = 0; slot < 48; slot++) {
+      const row = document.createElement('div');
+      const isHour = slot % 2 === 0;
+      row.className = 'time-row' + (isHour ? ' hour-mark' : '');
+
+      const hourStr = String(Math.floor(slot / 2)).padStart(2, '0') + ':00';
+      row.innerHTML = `<div class="time-label num">${isHour ? hourStr : ''}</div>`;
+
+      for (let day = 0; day < 7; day++) {
+        const cell = document.createElement('div');
+        cell.className = 'time-slot';
+
+        if (slot === 18 && (day === 0 || day === 2 || day === 4)) {
+          cell.innerHTML = `<div class="block-item" style="height:174px; background:#dcfce7;">관리형 독서실</div>`;
+        }
+        if (slot === 28 && (day === 1 || day === 3)) {
+          cell.innerHTML = `<div class="block-item" style="height:130px; background:#e0f2fe;">수학 단과</div>`;
+        }
+        if (slot === 38 && day === 2) {
+          cell.innerHTML = `<div class="block-item" style="height:130px; background:#fce7f3;">국어 현강</div>`;
+        }
+        if (slot === 26 && day === 5) {
+          cell.innerHTML = `<div class="block-item" style="height:108px; background:#fef3c7;">영어 클리닉</div>`;
+        }
+
+        row.appendChild(cell);
+      }
+      ttBody.appendChild(row);
+    }
+    ttBody.scrollTop = 16 * 22;
+  </script>
+</body>
+</html>
