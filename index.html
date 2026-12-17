@@ -49,6 +49,7 @@
       --nav-text-active: #ffffff;
       --nav-text-inactive: #737373;
       --accent-green: #22c55e;
+      --star-active: #f59e0b;
       --input-bg: transparent;
       --modal-bg: #ffffff;
     }
@@ -104,7 +105,7 @@
     }
 
     header {
-      padding: 16px 20px 12px;
+      padding: 14px 20px 12px;
       background-color: var(--bg-card);
       border-bottom: 1px solid var(--border-light);
       display: flex;
@@ -112,6 +113,7 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 8px;
+      flex-shrink: 0;
     }
 
     .brand-title {
@@ -143,16 +145,18 @@
     main {
       flex: 1;
       overflow-y: auto;
-      padding: 16px;
+      padding: 14px;
       display: flex;
       flex-direction: column;
+      min-height: 0;
     }
 
     .tab-view {
       display: none;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
       height: 100%;
+      min-height: 0;
     }
     .tab-view.active {
       display: flex;
@@ -162,26 +166,14 @@
       background: var(--bg-card);
       border: 1px solid var(--border-light);
       border-radius: 14px;
-      padding: 18px;
-    }
-
-    /* 달력 화면 꽉 채우기 */
-    #tab-study {
-      padding-bottom: 0;
-    }
-    .calendar-card {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      padding: 16px 12px;
-      margin-bottom: 4px;
+      padding: 16px;
     }
 
     .card-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
     .card-title {
       font-size: 13px;
@@ -217,13 +209,21 @@
     }
 
     /* ================= 달력 ================= */
+    .calendar-card {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 14px 10px;
+      min-height: 0;
+    }
     .calendar-nav {
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 16px;
       font-size: 17px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
+      flex-shrink: 0;
     }
     .cal-arrow {
       cursor: pointer;
@@ -236,10 +236,11 @@
       flex: 1;
       display: grid;
       grid-template-columns: repeat(7, 1fr);
-      grid-template-rows: 22px;
+      grid-template-rows: 20px;
       grid-auto-rows: 1fr;
-      gap: 6px;
+      gap: 5px;
       text-align: center;
+      min-height: 0;
     }
     .cal-day-label {
       font-size: 11px;
@@ -255,10 +256,10 @@
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
-      padding: 6px 2px;
+      padding: 5px 2px;
       cursor: pointer;
       background: var(--bg-card);
-      min-height: 62px;
+      min-height: 54px;
     }
     .cal-cell.empty {
       border: none;
@@ -281,7 +282,7 @@
     }
     .cal-status {
       font-size: 9px;
-      padding: 2px 4px;
+      padding: 1px 4px;
       border-radius: 4px;
       white-space: nowrap;
       color: var(--text-muted);
@@ -369,62 +370,97 @@
       margin-bottom: -4px;
     }
 
-    /* ================= 일정 탭 ================= */
+    /* ================= 일정 탭 (스크롤 없이 한눈에) ================= */
+    .schedule-card {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 12px 10px;
+      min-height: 0;
+      overflow: hidden;
+    }
     .tt-container {
-      position: relative;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
       border: 1px solid var(--border-light);
       border-radius: 10px;
       background: var(--bg-card);
-      overflow-x: auto;
+      overflow: hidden;
+      min-height: 0;
     }
     .tt-header {
       display: grid;
-      grid-template-columns: 44px repeat(7, minmax(38px, 1fr));
+      grid-template-columns: 36px repeat(7, 1fr);
       border-bottom: 1px solid var(--border-light);
       background: var(--bg-main);
       text-align: center;
       font-size: 11px;
-      padding: 8px 0;
+      padding: 6px 0;
       color: var(--text-secondary);
-      position: sticky;
-      top: 0;
-      z-index: 10;
+      flex-shrink: 0;
     }
-    .tt-scroll {
-      height: 460px;
-      overflow-y: auto;
+    .tt-body-wrap {
+      flex: 1;
       position: relative;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+    .tt-grid-rows {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
     }
     .tt-row {
+      flex: 1;
       display: grid;
-      grid-template-columns: 44px repeat(7, minmax(38px, 1fr));
-      height: 40px;
+      grid-template-columns: 36px repeat(7, 1fr);
       border-bottom: 1px solid var(--border-light);
+      min-height: 0;
+    }
+    .tt-row:last-child {
+      border-bottom: none;
     }
     .tt-time-label {
-      font-size: 10px;
+      font-size: 9px;
       color: var(--text-muted);
       text-align: right;
-      padding-right: 6px;
-      transform: translateY(-6px);
+      padding-right: 4px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: flex-end;
+      padding-top: 1px;
     }
     .tt-cell {
       border-left: 1px solid var(--border-light);
+    }
+    .tt-overlay {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      grid-template-columns: 36px repeat(7, 1fr);
+      pointer-events: none;
+    }
+    .tt-day-col {
       position: relative;
+      height: 100%;
     }
     .tt-block {
       position: absolute;
       left: 1px;
       right: 1px;
       border-radius: 4px;
-      padding: 4px;
+      padding: 2px 3px;
       font-size: 9px;
-      line-height: 1.2;
+      line-height: 1.15;
       color: #18181b;
       z-index: 2;
       overflow: hidden;
       cursor: pointer;
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+      pointer-events: auto;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
     }
 
     /* ================= 설정 탭 ================= */
@@ -432,18 +468,19 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 14px 0;
+      padding: 12px 0;
       border-bottom: 1px solid var(--border-light);
       font-size: 14px;
       gap: 12px;
     }
     .setting-row:last-child {
       border-bottom: none;
+      padding-bottom: 0;
     }
     .setting-desc {
       font-size: 11px;
       color: var(--text-muted);
-      margin-top: 4px;
+      margin-top: 3px;
     }
 
     .toggle-switch {
@@ -474,30 +511,79 @@
       transform: translateX(20px);
     }
 
+    /* 디데이 입력 행 (모든 칸 높이 36px로 완벽 통일) */
     .dday-item {
       display: flex;
       gap: 6px;
-      align-items: center;
+      align-items: stretch;
+      height: 36px;
       margin-bottom: 8px;
       width: 100%;
     }
-    .dday-item input {
-      min-width: 0;
+    .dday-move-col {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      width: 24px;
+      height: 36px;
+      flex-shrink: 0;
     }
     .dday-btn {
+      flex: 1;
       background: var(--border-light);
       color: var(--text-primary);
       border: none;
       border-radius: 4px;
-      padding: 3px 7px;
+      padding: 0;
       cursor: pointer;
-      font-size: 9px;
+      font-size: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .dday-item input[type="text"],
+    .dday-item input[type="date"] {
+      height: 36px;
+      padding: 0 8px;
+      font-size: 12px;
+      line-height: 34px;
+      min-width: 0;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    .dday-del-btn {
+      height: 36px;
+      width: 34px;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* 설정 내 일일 목표 관리 */
+    .setting-goal-add {
+      display: flex;
+      gap: 6px;
+      width: 100%;
+      margin-bottom: 8px;
+    }
+    .setting-goal-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 10px;
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      font-size: 13px;
+      margin-bottom: 6px;
     }
 
     /* ================= 하단 네비게이션 ================= */
     nav.bottom-bar {
       background-color: var(--nav-bg);
       height: 64px;
+      flex-shrink: 0;
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       border-top: 1px solid #262626;
@@ -543,15 +629,15 @@
     }
     .modal-sheet {
       width: 100%;
-      max-height: 90vh;
+      max-height: 92vh;
       overflow-y: auto;
       background: var(--modal-bg);
       border-top-left-radius: 20px;
       border-top-right-radius: 20px;
-      padding: 24px 20px;
+      padding: 22px 18px 26px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
       animation: slideUp 0.2s ease-out;
     }
     @keyframes slideUp {
@@ -562,7 +648,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 4px;
+      margin-bottom: 2px;
     }
 
     .form-grid {
@@ -583,7 +669,7 @@
       background: var(--input-bg);
       border: 1px solid var(--border-light);
       border-radius: 8px;
-      padding: 10px;
+      padding: 9px 10px;
       font-size: 14px;
       color: var(--text-primary);
       outline: none;
@@ -598,64 +684,76 @@
       gap: 4px;
     }
     .time-input-wrap input {
-      width: 46px;
+      width: 48px;
       text-align: center;
     }
     textarea.input-style {
-      height: 80px;
+      height: 76px;
       resize: none;
     }
 
-    /* 목표 리스트 */
+    /* 별점 만족도 */
+    .star-rating {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      padding: 2px 0;
+    }
+    .star-btn {
+      font-size: 24px;
+      color: var(--border-light);
+      cursor: pointer;
+      user-select: none;
+      line-height: 1;
+      transition: color 0.15s, transform 0.1s;
+    }
+    .star-btn.active {
+      color: var(--star-active);
+    }
+    .star-btn:active {
+      transform: scale(1.15);
+    }
+
+    /* 목표 리스트 (체크 전용) */
     .goal-list {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
     }
     .goal-item {
       display: flex;
       align-items: center;
       gap: 10px;
-      padding: 10px;
+      padding: 10px 12px;
       border: 1px solid var(--border-light);
       border-radius: 8px;
+      cursor: pointer;
     }
-    .goal-item input[type="text"] {
+    .goal-text {
       flex: 1;
-      border: none;
-      background: transparent;
-      color: var(--text-primary);
-      outline: none;
       font-size: 13px;
+      color: var(--text-primary);
     }
     .check-circle {
-      width: 22px;
-      height: 22px;
+      width: 20px;
+      height: 20px;
       flex-shrink: 0;
       border: 1px solid var(--border-light);
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 12px;
+      font-size: 11px;
       color: transparent;
-      cursor: pointer;
     }
     .goal-item.done .check-circle {
       background: var(--accent-green);
       border-color: var(--accent-green);
       color: #ffffff;
     }
-    .goal-item.done input[type="text"] {
+    .goal-item.done .goal-text {
       color: var(--text-muted);
       text-decoration: line-through;
-    }
-    .del-btn {
-      color: #ef4444;
-      background: none;
-      border: none;
-      cursor: pointer;
-      padding: 4px;
     }
 
     /* 색상 선택 */
@@ -663,7 +761,7 @@
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
-      margin-top: 4px;
+      margin-top: 2px;
     }
     .color-dot {
       width: 24px;
@@ -677,21 +775,45 @@
       transform: scale(1.1);
     }
 
+    /* 일정 다중 시간대 행 */
     .multi-slot-item {
-      display: grid;
-      grid-template-columns: 1.5fr 1.4fr 1.4fr auto;
-      gap: 6px;
+      display: flex;
+      gap: 4px;
       align-items: center;
       background: var(--bg-main);
-      padding: 8px;
+      padding: 7px 6px;
       border-radius: 8px;
       margin-bottom: 6px;
     }
-    .multi-slot-item select,
-    .multi-slot-item input {
-      padding: 6px;
+    .multi-slot-item select {
+      width: 62px;
+      padding: 6px 4px;
       font-size: 12px;
+      flex-shrink: 0;
+    }
+    .slot-time-pair {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      flex: 1;
       min-width: 0;
+    }
+    .slot-time-pair input {
+      padding: 6px 2px;
+      font-size: 12px;
+      text-align: center;
+      min-width: 0;
+    }
+    .slot-time-pair span,
+    .slot-tilde {
+      font-size: 11px;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+    .slot-del-btn {
+      padding: 6px 8px;
+      color: #ef4444;
+      flex-shrink: 0;
     }
   </style>
 </head>
@@ -724,7 +846,7 @@
               <option value="7">최근 1주일</option>
               <option value="30">최근 1달</option>
               <option value="365">최근 1년</option>
-              <option value="9999">전체 기록</option>
+              <option value="9999">전체</option>
             </select>
           </div>
 
@@ -752,15 +874,15 @@
 
       <!-- ==================== 3. 일정 ==================== -->
       <section id="tab-schedule" class="tab-view">
-        <div class="card">
-          <div class="card-header" style="margin-bottom:8px;">
+        <div class="card schedule-card">
+          <div class="card-header" style="margin-bottom:8px; flex-shrink:0;">
             <div style="display:flex; flex-direction:column; gap:4px;">
               <span class="card-title">TIMETABLE</span>
               <div style="display:flex; gap:6px; align-items:center;">
                 <span style="font-size:11px; color:var(--text-muted);">표시 구간:</span>
-                <input type="number" id="tt-start-h" class="input-style num" style="width:42px; padding:4px; font-size:11px; text-align:center;" value="6" min="0" max="23" onchange="renderTimetable()">
+                <input type="number" id="tt-start-h" class="input-style num" style="width:42px; padding:4px; font-size:11px; text-align:center;" value="6" min="0" max="23" oninput="limit2(this)" onchange="handleTimetableRangeChange()">
                 <span style="font-size:11px; color:var(--text-muted);">~</span>
-                <input type="number" id="tt-end-h" class="input-style num" style="width:42px; padding:4px; font-size:11px; text-align:center;" value="2" min="0" max="24" onchange="renderTimetable()">
+                <input type="number" id="tt-end-h" class="input-style num" style="width:42px; padding:4px; font-size:11px; text-align:center;" value="2" min="0" max="24" oninput="limit2(this)" onchange="handleTimetableRangeChange()">
               </div>
             </div>
             <button class="btn-dark" onclick="openScheduleGroupModal()">+ 일정 등록</button>
@@ -771,7 +893,10 @@
               <div></div>
               <div>월</div><div>화</div><div>수</div><div>목</div><div>금</div><div>토</div><div>일</div>
             </div>
-            <div class="tt-scroll" id="tt-body"></div>
+            <div class="tt-body-wrap">
+              <div class="tt-grid-rows" id="tt-grid-rows"></div>
+              <div class="tt-overlay" id="tt-overlay"></div>
+            </div>
           </div>
         </div>
       </section>
@@ -797,6 +922,18 @@
               <button class="icon-btn" onclick="addDday()">+ D-Day 추가</button>
             </div>
             <div id="dday-settings-list" style="width:100%; display:flex; flex-direction:column;"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><span class="card-title">DAILY GOALS</span></div>
+          <div class="setting-row" style="flex-direction:column; align-items:flex-start; gap:10px;">
+            <div class="setting-desc" style="margin-top:0;">여기서 등록한 목표는 오늘 날짜에서 출석체크할 수 있습니다</div>
+            <div class="setting-goal-add">
+              <input type="text" id="new-global-goal" class="input-style" style="padding:8px 10px; font-size:13px;" placeholder="일일 목표 입력">
+              <button class="btn-dark" style="flex-shrink:0;" onclick="addGlobalGoal()">+ 추가</button>
+            </div>
+            <div id="global-goals-list" style="width:100%;"></div>
           </div>
         </div>
 
@@ -868,14 +1005,14 @@
 
         <div class="form-grid">
           <div class="field-box">
-            <label>기상 시각 (시:분)</label>
+            <label>기상 시각</label>
             <div class="time-input-wrap">
               <input type="number" id="day-wake-h" class="input-style num" placeholder="00" min="0" max="23" oninput="limit2(this)"> :
               <input type="number" id="day-wake-m" class="input-style num" placeholder="00" min="0" max="59" oninput="limit2(this)">
             </div>
           </div>
           <div class="field-box">
-            <label>취침 시각 (시:분)</label>
+            <label>취침 시각</label>
             <div class="time-input-wrap">
               <input type="number" id="day-sleep-h" class="input-style num" placeholder="00" min="0" max="23" oninput="limit2(this)"> :
               <input type="number" id="day-sleep-m" class="input-style num" placeholder="00" min="0" max="59" oninput="limit2(this)">
@@ -883,25 +1020,34 @@
           </div>
         </div>
 
-        <div class="field-box">
-          <label>오늘의 순공 시간 (시간 / 분)</label>
-          <div class="time-input-wrap">
-            <input type="number" id="day-study-h" class="input-style num" placeholder="0" min="0" max="24" oninput="limit2(this)"> 시간
-            <input type="number" id="day-study-m" class="input-style num" placeholder="0" min="0" max="59" oninput="limit2(this)"> 분
+        <div class="form-grid">
+          <div class="field-box">
+            <label>순공 시간</label>
+            <div class="time-input-wrap">
+              <input type="number" id="day-study-h" class="input-style num" placeholder="0" min="0" max="24" oninput="limit2(this)"> 시간
+              <input type="number" id="day-study-m" class="input-style num" placeholder="0" min="0" max="59" oninput="limit2(this)"> 분
+            </div>
+          </div>
+          <div class="field-box">
+            <label>만족도</label>
+            <div class="star-rating" id="day-star-rating">
+              <span class="star-btn" data-val="1" onclick="setRating(1)">★</span>
+              <span class="star-btn" data-val="2" onclick="setRating(2)">★</span>
+              <span class="star-btn" data-val="3" onclick="setRating(3)">★</span>
+              <span class="star-btn" data-val="4" onclick="setRating(4)">★</span>
+              <span class="star-btn" data-val="5" onclick="setRating(5)">★</span>
+            </div>
           </div>
         </div>
 
-        <div class="field-box">
-          <div style="display:flex; justify-content:space-between; align-items:center;">
-            <label>일일 목표</label>
-            <button class="icon-btn" style="padding:2px 8px;" onclick="addGoalUI()">+ 추가</button>
-          </div>
+        <div class="field-box" id="day-goal-section">
+          <label>일일 목표</label>
           <div class="goal-list" id="modal-goal-list"></div>
         </div>
 
         <div class="field-box">
           <label>성찰문</label>
-          <textarea id="day-note" class="input-style" placeholder="오늘 하루를 돌아보며..."></textarea>
+          <textarea id="day-note" class="input-style"></textarea>
         </div>
 
         <button class="btn-dark" style="width:100%; padding:14px; font-size:14px;" onclick="saveDayData()">저장하기</button>
@@ -947,28 +1093,41 @@
     let appData = {
       theme: 'light',
       ddays: [{ name: '수능', date: '2027-11-18' }],
-      records: {},
-      schedules: []
+      dailyGoals: [], // [{ id, text }]
+      records: {},    // { "YYYY-MM-DD": { wake, sleep, studyMins, rating, note, goals: [{id, text, done}] } }
+      schedules: []   // [{ groupId, id, name, color, day, stH, stM, enH, enM }]
     };
 
     const pastelColors = ['#fecaca', '#fde047', '#dcfce7', '#e0f2fe', '#f3e8ff', '#fce7f3', '#fed7aa', '#ccfbf1', '#c7d2fe', '#fef08a', '#bbf7d0', '#e9d5ff'];
     let selectedColor = pastelColors[0];
     let currentCalDate = new Date();
     let selectedDayStr = "";
+    let selectedRating = 0;
+    let modalGoalsState = [];
 
     function limit2(el) {
       if (el.value.length > 2) el.value = el.value.slice(0, 2);
+    }
+
+    function getTodayStr() {
+      return new Date().toLocaleDateString('en-CA');
     }
 
     function loadData() {
       const saved = localStorage.getItem('myco3_data');
       if (saved) {
         try {
-          appData = { ...appData, ...JSON.parse(saved) };
+          const parsed = JSON.parse(saved);
+          appData = {
+            ...appData,
+            ...parsed,
+            dailyGoals: parsed.dailyGoals || []
+          };
         } catch (e) {}
       }
       applyTheme();
       renderDdays();
+      renderGlobalGoals();
       renderCalendar();
       renderTimetable();
     }
@@ -986,9 +1145,13 @@
       if (tabId === 'study') renderCalendar();
       if (tabId === 'report') renderReport();
       if (tabId === 'schedule') renderTimetable();
+      if (tabId === 'settings') {
+        renderDdays();
+        renderGlobalGoals();
+      }
     }
 
-    /* ================= 설정 및 D-Day ================= */
+    /* ================= 설정: 테마, D-Day, 일일 목표 ================= */
     function toggleTheme() {
       appData.theme = appData.theme === 'light' ? 'dark' : 'light';
       saveData();
@@ -1021,24 +1184,35 @@
           const diffDays = Math.ceil((target - today) / (1000 * 60 * 60 * 24));
           diffText = diffDays > 0 ? `D - ${diffDays}` : (diffDays === 0 ? `D - Day` : `D + ${Math.abs(diffDays)}`);
         }
-        topDiv.innerHTML += `<div class="dday-badge">${d.name} <span style="color:var(--accent-green)">${diffText}</span></div>`;
+        const safeName = d.name.trim() || 'D-Day';
+        topDiv.innerHTML += `<div class="dday-badge">${safeName} <span style="color:var(--accent-green)">${diffText}</span></div>`;
 
         setList.innerHTML += `
           <div class="dday-item">
-            <div style="display:flex; flex-direction:column; gap:2px;">
+            <div class="dday-move-col">
               <button class="dday-btn" onclick="moveDday(${idx}, -1)">▲</button>
               <button class="dday-btn" onclick="moveDday(${idx}, 1)">▼</button>
             </div>
-            <input type="text" class="input-style" style="flex:1; padding:6px;" value="${d.name}" onchange="updateDday(${idx}, 'name', this.value)">
-            <input type="date" class="input-style num" style="flex:1.2; padding:6px;" value="${d.date}" onchange="updateDday(${idx}, 'date', this.value)">
-            <button class="icon-btn" style="color:#ef4444; padding:6px 10px;" onclick="removeDday(${idx})">X</button>
+            <input type="text" class="input-style" style="flex:1;" value="${d.name}" placeholder="이름" onchange="updateDday(${idx}, 'name', this.value)">
+            <input type="date" class="input-style num" style="flex:1.25;" value="${d.date}" onchange="updateDday(${idx}, 'date', this.value)">
+            <button class="icon-btn dday-del-btn" style="color:#ef4444;" onclick="removeDday(${idx})">X</button>
           </div>
         `;
       });
     }
 
     function updateDday(idx, key, val) {
-      appData.ddays[idx][key] = val;
+      if (key === 'name' && !val.trim()) {
+        alert("D-Day 이름을 입력해 주세요.");
+        renderDdays();
+        return;
+      }
+      if (key === 'date' && !val) {
+        alert("D-Day 날짜를 선택해 주세요.");
+        renderDdays();
+        return;
+      }
+      appData.ddays[idx][key] = val.trim();
       saveData();
       renderDdays();
     }
@@ -1059,10 +1233,53 @@
     }
 
     function addDday() {
-      if (appData.ddays.length >= 2) return alert("D-Day는 최대 2개까지만 설정 가능합니다.");
-      appData.ddays.push({ name: '새 목표', date: '' });
+      if (appData.ddays.length >= 2) {
+        return alert("D-Day는 최대 2개까지만 등록할 수 있습니다.");
+      }
+      const hasIncomplete = appData.ddays.some(d => !d.name.trim() || !d.date);
+      if (hasIncomplete) {
+        return alert("기존 D-Day의 이름과 날짜를 먼저 모두 입력해 주세요.");
+      }
+      appData.ddays.push({ name: '목표 시험', date: getTodayStr() });
       saveData();
       renderDdays();
+    }
+
+    /* 설정: 일일 목표 관리 */
+    function renderGlobalGoals() {
+      const list = document.getElementById('global-goals-list');
+      list.innerHTML = '';
+      if (appData.dailyGoals.length === 0) {
+        list.innerHTML = `<div style="font-size:12px; color:var(--text-muted); padding:4px 0;">등록된 일일 목표가 없습니다.</div>`;
+        return;
+      }
+      appData.dailyGoals.forEach((g, idx) => {
+        const div = document.createElement('div');
+        div.className = 'setting-goal-item';
+        div.innerHTML = `
+          <span>${g.text}</span>
+          <button class="icon-btn" style="color:#ef4444; padding:4px 8px;" onclick="removeGlobalGoal(${idx})">X</button>
+        `;
+        list.appendChild(div);
+      });
+    }
+
+    function addGlobalGoal() {
+      const input = document.getElementById('new-global-goal');
+      const text = input.value.trim();
+      if (!text) {
+        return alert("추가할 일일 목표 내용을 입력해 주세요.");
+      }
+      appData.dailyGoals.push({ id: 'GOAL_' + Date.now(), text });
+      input.value = '';
+      saveData();
+      renderGlobalGoals();
+    }
+
+    function removeGlobalGoal(idx) {
+      appData.dailyGoals.splice(idx, 1);
+      saveData();
+      renderGlobalGoals();
     }
 
     function exportData() {
@@ -1084,7 +1301,7 @@
           loadData();
           alert("데이터가 복원되었습니다.");
         } catch (err) {
-          alert("잘못된 파일입니다.");
+          alert("올바른 백업 파일(.json)이 아닙니다.");
         }
       };
       reader.readAsText(file);
@@ -1094,13 +1311,14 @@
       if (confirm("정말 모든 데이터를 초기화하시겠습니까? 복구할 수 없습니다.")) {
         appData.records = {};
         appData.schedules = [];
+        appData.dailyGoals = [];
         saveData();
         loadData();
         alert("초기화되었습니다.");
       }
     }
 
-    /* ================= 달력 ================= */
+    /* ================= 1. 공부 (달력) ================= */
     function changeMonth(delta) {
       currentCalDate.setMonth(currentCalDate.getMonth() + delta);
       renderCalendar();
@@ -1116,7 +1334,7 @@
 
       const firstDay = new Date(y, m, 1).getDay();
       const daysInMonth = new Date(y, m + 1, 0).getDate();
-      const todayStr = new Date().toLocaleDateString('en-CA');
+      const todayStr = getTodayStr();
 
       for (let i = 0; i < firstDay; i++) {
         grid.innerHTML += `<div class="cal-cell empty"></div>`;
@@ -1132,7 +1350,7 @@
             const doneCnt = rec.goals.filter(g => g.done).length;
             statusHtml += `<div class="cal-status goal num">${doneCnt}/${rec.goals.length}</div>`;
           }
-          if (rec.studyMins > 0) {
+          if (rec.studyMins !== undefined && rec.studyMins !== null && rec.wake) {
             statusHtml += `<div class="cal-status time num">${Math.floor(rec.studyMins / 60)}h ${String(rec.studyMins % 60).padStart(2, '0')}m</div>`;
           }
         }
@@ -1146,25 +1364,67 @@
       }
     }
 
+    function setRating(val) {
+      selectedRating = val;
+      document.querySelectorAll('#day-star-rating .star-btn').forEach(btn => {
+        const starVal = parseInt(btn.dataset.val, 10);
+        btn.classList.toggle('active', starVal <= val);
+      });
+    }
+
     function openDayModal(dateStr) {
       selectedDayStr = dateStr;
       document.getElementById('day-modal-date').textContent = dateStr.replace(/-/g, '. ');
 
-      const rec = appData.records[dateStr] || { wake: '', sleep: '', studyMins: 0, note: '', goals: [] };
-      const wh = rec.wake.split(':')[0] || '';
-      const wm = rec.wake.split(':')[1] || '';
-      const sh = rec.sleep.split(':')[0] || '';
-      const sm = rec.sleep.split(':')[1] || '';
+      const rec = appData.records[dateStr];
+      const todayStr = getTodayStr();
+      const isPast = dateStr < todayStr;
 
-      document.getElementById('day-wake-h').value = wh;
-      document.getElementById('day-wake-m').value = wm;
-      document.getElementById('day-sleep-h').value = sh;
-      document.getElementById('day-sleep-m').value = sm;
-      document.getElementById('day-study-h').value = rec.studyMins > 0 ? Math.floor(rec.studyMins / 60) : '';
-      document.getElementById('day-study-m').value = rec.studyMins > 0 ? (rec.studyMins % 60) : '';
-      document.getElementById('day-note').value = rec.note || '';
+      if (rec) {
+        const wh = rec.wake ? rec.wake.split(':')[0] : '';
+        const wm = rec.wake ? rec.wake.split(':')[1] : '';
+        const sh = rec.sleep ? rec.sleep.split(':')[0] : '';
+        const sm = rec.sleep ? rec.sleep.split(':')[1] : '';
 
-      renderGoals(rec.goals || []);
+        document.getElementById('day-wake-h').value = wh;
+        document.getElementById('day-wake-m').value = wm;
+        document.getElementById('day-sleep-h').value = sh;
+        document.getElementById('day-sleep-m').value = sm;
+        document.getElementById('day-study-h').value = Math.floor(rec.studyMins / 60);
+        document.getElementById('day-study-m').value = rec.studyMins % 60;
+        document.getElementById('day-note').value = rec.note || '';
+        setRating(rec.rating || 0);
+      } else {
+        document.getElementById('day-wake-h').value = '';
+        document.getElementById('day-wake-m').value = '';
+        document.getElementById('day-sleep-h').value = '';
+        document.getElementById('day-sleep-m').value = '';
+        document.getElementById('day-study-h').value = '';
+        document.getElementById('day-study-m').value = '';
+        document.getElementById('day-note').value = '';
+        setRating(0);
+      }
+
+      const goalSection = document.getElementById('day-goal-section');
+      if (isPast) {
+        // 지난 날짜는 일일 목표 표시 안 함
+        goalSection.style.display = 'none';
+        modalGoalsState = rec && rec.goals ? rec.goals : [];
+      } else {
+        // 오늘 및 이후 날짜는 설정에 등록된 일일 목표 체크만 가능
+        goalSection.style.display = 'flex';
+        const prevGoals = (rec && rec.goals) ? rec.goals : [];
+        modalGoalsState = appData.dailyGoals.map(mg => {
+          const matched = prevGoals.find(pg => pg.id === mg.id || pg.text === mg.text);
+          return {
+            id: mg.id,
+            text: mg.text,
+            done: matched ? matched.done : false
+          };
+        });
+        renderModalGoals();
+      }
+
       document.getElementById('day-modal').classList.add('open');
     }
 
@@ -1172,52 +1432,86 @@
       document.getElementById('day-modal').classList.remove('open');
     }
 
-    function renderGoals(goals) {
+    function renderModalGoals() {
       const list = document.getElementById('modal-goal-list');
       list.innerHTML = '';
-      goals.forEach((g, idx) => {
+
+      if (modalGoalsState.length === 0) {
+        list.innerHTML = `<div style="font-size:12px; color:var(--text-muted); padding:6px 0;">설정 탭에서 일일 목표를 먼저 추가해 주세요.</div>`;
+        return;
+      }
+
+      modalGoalsState.forEach((g, idx) => {
         const item = document.createElement('div');
         item.className = `goal-item ${g.done ? 'done' : ''}`;
+        item.onclick = () => {
+          modalGoalsState[idx].done = !modalGoalsState[idx].done;
+          renderModalGoals();
+        };
         item.innerHTML = `
-          <div class="check-circle" onclick="toggleGoal(${idx})">✓</div>
-          <input type="text" value="${g.text}" onchange="updateGoalText(${idx}, this.value)">
-          <button class="del-btn" onclick="deleteGoal(${idx})">X</button>
+          <div class="check-circle">✓</div>
+          <span class="goal-text">${g.text}</span>
         `;
         list.appendChild(item);
       });
-      list.dataset.goals = JSON.stringify(goals);
     }
 
-    function getTempGoals() { return JSON.parse(document.getElementById('modal-goal-list').dataset.goals || '[]'); }
-    function setTempGoals(g) { renderGoals(g); }
-    function addGoalUI() { const g = getTempGoals(); g.push({ id: Date.now(), text: '', done: false }); setTempGoals(g); }
-    function toggleGoal(idx) { const g = getTempGoals(); g[idx].done = !g[idx].done; setTempGoals(g); }
-    function updateGoalText(idx, val) { const g = getTempGoals(); g[idx].text = val; setTempGoals(g); }
-    function deleteGoal(idx) { const g = getTempGoals(); g.splice(idx, 1); setTempGoals(g); }
-
     function saveDayData() {
-      const wh = document.getElementById('day-wake-h').value;
-      const wm = document.getElementById('day-wake-m').value;
-      const sh = document.getElementById('day-sleep-h').value;
-      const sm = document.getElementById('day-sleep-m').value;
-      const stH = parseInt(document.getElementById('day-study-h').value || 0, 10);
-      const stM = parseInt(document.getElementById('day-study-m').value || 0, 10);
+      const whStr = document.getElementById('day-wake-h').value.trim();
+      const wmStr = document.getElementById('day-wake-m').value.trim();
+      const shStr = document.getElementById('day-sleep-h').value.trim();
+      const smStr = document.getElementById('day-sleep-m').value.trim();
+      const stHStr = document.getElementById('day-study-h').value.trim();
+      const stMStr = document.getElementById('day-study-m').value.trim();
       const note = document.getElementById('day-note').value.trim();
-      const goals = getTempGoals().filter(g => g.text.trim() !== '');
+
+      // 필수 입력 검증: 기상시각, 취침시각, 순공 시간, 만족도
+      if (whStr === '' || wmStr === '') {
+        return alert("기상 시각(시, 분)을 모두 입력해 주세요.");
+      }
+      const wh = parseInt(whStr, 10);
+      const wm = parseInt(wmStr, 10);
+      if (isNaN(wh) || isNaN(wm) || wh < 0 || wh > 23 || wm < 0 || wm > 59) {
+        return alert("기상 시각을 올바르게 입력해 주세요 (0~23시, 0~59분).");
+      }
+
+      if (shStr === '' || smStr === '') {
+        return alert("취침 시각(시, 분)을 모두 입력해 주세요.");
+      }
+      const sh = parseInt(shStr, 10);
+      const sm = parseInt(smStr, 10);
+      if (isNaN(sh) || isNaN(sm) || sh < 0 || sh > 23 || sm < 0 || sm > 59) {
+        return alert("취침 시각을 올바르게 입력해 주세요 (0~23시, 0~59분).");
+      }
+
+      if (stHStr === '' || stMStr === '') {
+        return alert("순공 시간(시간, 분)을 모두 입력해 주세요.");
+      }
+      const stH = parseInt(stHStr, 10);
+      const stM = parseInt(stMStr, 10);
+      if (isNaN(stH) || isNaN(stM) || stH < 0 || stH > 24 || stM < 0 || stM > 59 || (stH === 24 && stM > 0)) {
+        return alert("순공 시간을 올바르게 입력해 주세요 (0~24시간, 0~59분).");
+      }
+
+      if (selectedRating < 1 || selectedRating > 5) {
+        return alert("만족도(별 1~5개)를 선택해 주세요.");
+      }
 
       appData.records[selectedDayStr] = {
-        wake: (wh !== '' && wm !== '') ? `${wh.padStart(2, '0')}:${wm.padStart(2, '0')}` : '',
-        sleep: (sh !== '' && sm !== '') ? `${sh.padStart(2, '0')}:${sm.padStart(2, '0')}` : '',
+        wake: `${String(wh).padStart(2, '0')}:${String(wm).padStart(2, '0')}`,
+        sleep: `${String(sh).padStart(2, '0')}:${String(sm).padStart(2, '0')}`,
         studyMins: (stH * 60) + stM,
+        rating: selectedRating,
         note: note,
-        goals: goals
+        goals: modalGoalsState
       };
+
       saveData();
       renderCalendar();
       closeDayModal();
     }
 
-    /* ================= 리포트 ================= */
+    /* ================= 2. 리포트 ================= */
     function renderReport() {
       const days = parseInt(document.getElementById('report-period-select').value, 10);
       const today = new Date();
@@ -1273,7 +1567,7 @@
       }
 
       const avgMins = Math.floor(totalMins / calcDays);
-      document.getElementById('rep-avg-desc').textContent = days === 9999 ? '전체 기록 기준' : `최근 ${days}일 기준`;
+      document.getElementById('rep-avg-desc').textContent = days === 9999 ? '전체 기준' : `최근 ${days}일 기준`;
       document.getElementById('rep-avg-time').textContent = `${Math.floor(avgMins / 60)}h ${avgMins % 60}m`;
 
       const chart = document.getElementById('report-chart');
@@ -1295,190 +1589,41 @@
       });
     }
 
-    /* ================= 일정 (시간표) ================= */
-    function renderTimetable() {
-      const stH = parseInt(document.getElementById('tt-start-h').value, 10);
-      let enH = parseInt(document.getElementById('tt-end-h').value, 10);
+    /* ================= 3. 일정 (스크롤 없는 한눈에 타임테이블) ================= */
+    function handleTimetableRangeChange() {
+      const stStr = document.getElementById('tt-start-h').value.trim();
+      const enStr = document.getElementById('tt-end-h').value.trim();
+      if (stStr === '' || enStr === '') {
+        alert("시간표 표시 구간(시작 시각과 종료 시각)을 모두 입력해 주세요.");
+        return;
+      }
+      const stH = parseInt(stStr, 10);
+      const enH = parseInt(enStr, 10);
+      if (isNaN(stH) || isNaN(enH) || stH < 0 || stH > 23 || enH < 0 || enH > 24) {
+        alert("표시 구간은 0~24 사이의 숫자로 입력해 주세요.");
+        return;
+      }
+      renderTimetable();
+    }
 
+    function renderTimetable() {
+      const stStr = document.getElementById('tt-start-h').value.trim();
+      const enStr = document.getElementById('tt-end-h').value.trim();
+      if (stStr === '' || enStr === '') return;
+
+      const stH = parseInt(stStr, 10);
+      let enH = parseInt(enStr, 10);
       if (isNaN(stH) || isNaN(enH)) return;
       if (enH <= stH) enH += 24;
 
-      const tbody = document.getElementById('tt-body');
-      tbody.innerHTML = '';
+      const totalHours = enH - stH;
+      const totalGridMins = totalHours * 60;
+
+      const rowsContainer = document.getElementById('tt-grid-rows');
+      const overlay = document.getElementById('tt-overlay');
+      rowsContainer.innerHTML = '';
+      overlay.innerHTML = '';
 
       for (let h = stH; h < enH; h++) {
         const displayH = h % 24;
-        const row = document.createElement('div');
-        row.className = 'tt-row';
-        row.innerHTML = `<div class="tt-time-label num">${String(displayH).padStart(2, '0')}:00</div>`;
-        for (let d = 0; d < 7; d++) {
-          const cell = document.createElement('div');
-          cell.className = 'tt-cell';
-          cell.dataset.day = d;
-          cell.dataset.hour = h;
-          row.appendChild(cell);
-        }
-        tbody.appendChild(row);
-      }
-
-      appData.schedules.forEach(sch => {
-        let schSt = sch.stH < stH ? sch.stH + 24 : sch.stH;
-        let schEn = sch.enH < schSt ? sch.enH + 24 : sch.enH;
-
-        if (schEn <= stH || schSt >= enH) return;
-
-        const drawStH = Math.max(schSt, stH);
-        const drawStM = drawStH === schSt ? sch.stM : 0;
-        const drawEnH = Math.min(schEn, enH);
-        const drawEnM = drawEnH === schEn ? sch.enM : 0;
-
-        const startMinTotal = (drawStH - stH) * 60 + drawStM;
-        const endMinTotal = (drawEnH - stH) * 60 + drawEnM;
-        const durationMins = endMinTotal - startMinTotal;
-
-        if (durationMins <= 0) return;
-
-        const topPx = drawStM * (40 / 60);
-        const heightPx = durationMins * (40 / 60);
-
-        const block = document.createElement('div');
-        block.className = 'tt-block';
-        block.style.top = `${topPx}px`;
-        block.style.height = `${heightPx}px`;
-        block.style.backgroundColor = sch.color;
-        block.textContent = sch.name;
-        block.onclick = () => openScheduleGroupModal(sch.groupId);
-
-        const targetCell = tbody.querySelector(`.tt-cell[data-day="${sch.day}"][data-hour="${drawStH}"]`);
-        if (targetCell) targetCell.appendChild(block);
-      });
-    }
-
-    function openScheduleGroupModal(groupId = null) {
-      renderColorPicker();
-      const list = document.getElementById('sch-slot-list');
-      list.innerHTML = '';
-      document.getElementById('sch-group-id').value = groupId || '';
-
-      if (groupId) {
-        const groupItems = appData.schedules.filter(s => s.groupId === groupId);
-        if (groupItems.length > 0) {
-          document.getElementById('sch-group-title').textContent = "일정 수정";
-          document.getElementById('sch-group-name').value = groupItems[0].name;
-          selectColor(groupItems[0].color);
-          groupItems.forEach(s => appendSlotUI(s.day, s.stH, s.stM, s.enH, s.enM));
-          document.getElementById('sch-group-del-btn').style.display = 'block';
-        }
-      } else {
-        document.getElementById('sch-group-title').textContent = "일정 등록";
-        document.getElementById('sch-group-name').value = '';
-        selectColor(pastelColors[0]);
-        appendSlotUI(0, '', '', '', '');
-        document.getElementById('sch-group-del-btn').style.display = 'none';
-      }
-      document.getElementById('sch-group-modal').classList.add('open');
-    }
-
-    function renderColorPicker() {
-      const pk = document.getElementById('sch-color-picker');
-      pk.innerHTML = '';
-      pastelColors.forEach(c => {
-        const dot = document.createElement('div');
-        dot.className = `color-dot ${c === selectedColor ? 'selected' : ''}`;
-        dot.style.backgroundColor = c;
-        dot.onclick = () => selectColor(c);
-        pk.appendChild(dot);
-      });
-    }
-
-    function selectColor(c) {
-      selectedColor = c;
-      renderColorPicker();
-    }
-
-    function closeScheduleGroupModal() {
-      document.getElementById('sch-group-modal').classList.remove('open');
-    }
-
-    function appendSlotUI(day, sh, sm, eh, em) {
-      const list = document.getElementById('sch-slot-list');
-      const div = document.createElement('div');
-      div.className = 'multi-slot-item';
-      div.innerHTML = `
-        <select class="input-style num">
-          <option value="0" ${day === 0 ? 'selected' : ''}>월요일</option>
-          <option value="1" ${day === 1 ? 'selected' : ''}>화요일</option>
-          <option value="2" ${day === 2 ? 'selected' : ''}>수요일</option>
-          <option value="3" ${day === 3 ? 'selected' : ''}>목요일</option>
-          <option value="4" ${day === 4 ? 'selected' : ''}>금요일</option>
-          <option value="5" ${day === 5 ? 'selected' : ''}>토요일</option>
-          <option value="6" ${day === 6 ? 'selected' : ''}>일요일</option>
-        </select>
-        <input type="text" class="input-style num" placeholder="시작(18:00)" value="${sh !== '' ? `${String(sh).padStart(2, '0')}:${String(sm).padStart(2, '0')}` : ''}">
-        <input type="text" class="input-style num" placeholder="종료(20:00)" value="${eh !== '' ? `${String(eh).padStart(2, '0')}:${String(em).padStart(2, '0')}` : ''}">
-        <button class="icon-btn" style="color:#ef4444;" onclick="this.parentElement.remove()">X</button>
-      `;
-      list.appendChild(div);
-    }
-
-    function addSlotUI() {
-      appendSlotUI(0, '', '', '', '');
-    }
-
-    function parseTimeInput(str) {
-      if (str.includes(':')) {
-        const parts = str.split(':').map(Number);
-        return [parts[0] || 0, parts[1] || 0];
-      }
-      return [parseInt(str, 10) || 0, 0];
-    }
-
-    function saveScheduleGroup() {
-      const name = document.getElementById('sch-group-name').value.trim();
-      if (!name) return alert("일정 이름을 입력하세요.");
-
-      let groupId = document.getElementById('sch-group-id').value;
-      if (!groupId) groupId = 'GRP_' + Date.now();
-
-      appData.schedules = appData.schedules.filter(s => s.groupId !== groupId);
-
-      const slots = document.getElementById('sch-slot-list').children;
-      for (let i = 0; i < slots.length; i++) {
-        const day = parseInt(slots[i].children[0].value, 10);
-        const stStr = slots[i].children[1].value.trim();
-        const enStr = slots[i].children[2].value.trim();
-
-        if (!stStr || !enStr) continue;
-
-        const [stH, stM] = parseTimeInput(stStr);
-        const [enH, enM] = parseTimeInput(enStr);
-
-        appData.schedules.push({
-          groupId: groupId,
-          id: Date.now() + '_' + i,
-          name: name,
-          color: selectedColor,
-          day,
-          stH,
-          stM,
-          enH,
-          enM
-        });
-      }
-      saveData();
-      renderTimetable();
-      closeScheduleGroupModal();
-    }
-
-    function deleteScheduleGroup() {
-      const groupId = document.getElementById('sch-group-id').value;
-      appData.schedules = appData.schedules.filter(s => s.groupId !== groupId);
-      saveData();
-      renderTimetable();
-      closeScheduleGroupModal();
-    }
-
-    window.onload = loadData;
-  </script>
-</body>
-</html>
+        const row = document.createElement('div
