@@ -817,13 +817,13 @@
       transform: scale(1.1);
     }
 
-    /* 일정 다중 시간대 행 (12시간제 오전/오후) */
+    /* 일정 다중 시간대 행 (화면 벗어나지 않도록 시작/종료 2줄 구성) */
     .multi-slot-item {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 8px;
       background: var(--bg-main);
-      padding: 9px 10px;
+      padding: 10px 12px;
       border-radius: 10px;
       margin-bottom: 8px;
       border: 1px solid var(--border-light);
@@ -834,42 +834,49 @@
       align-items: center;
     }
     .slot-top-row select {
-      width: 82px;
-      padding: 5px 8px;
+      width: 88px;
+      padding: 6px 8px;
       font-size: 12px;
     }
     .slot-del-btn {
-      padding: 4px 8px;
+      padding: 4px 10px;
       color: #ef4444;
       font-size: 11px;
     }
-    .slot-bottom-row {
+    .slot-time-line {
       display: flex;
       align-items: center;
-      gap: 4px;
+      gap: 6px;
+      width: 100%;
+    }
+    .slot-line-label {
+      font-size: 11px;
+      color: var(--text-secondary);
+      width: 28px;
+      flex-shrink: 0;
     }
     .slot-ampm {
-      width: 58px;
-      padding: 6px 4px;
-      font-size: 11px;
+      width: 68px;
+      padding: 6px 6px;
+      font-size: 12px;
       flex-shrink: 0;
     }
     .slot-time-pair {
       display: flex;
       align-items: center;
-      gap: 2px;
+      gap: 4px;
       flex: 1;
       min-width: 0;
     }
     .slot-time-pair input {
-      padding: 6px 2px;
-      font-size: 12px;
+      padding: 6px 4px;
+      font-size: 13px;
       text-align: center;
+      flex: 1;
       min-width: 0;
     }
-    .slot-time-pair span,
-    .slot-tilde {
-      font-size: 11px;
+    .slot-time-pair span {
+      font-size: 12px;
       color: var(--text-muted);
       flex-shrink: 0;
     }
@@ -980,10 +987,7 @@
         <div class="card">
           <div class="card-header"><span class="card-title">DISPLAY</span></div>
           <div class="setting-row">
-            <div>
-              <div>다크 모드</div>
-              <div class="setting-desc">야간 환경용 어두운 테마</div>
-            </div>
+            <div>다크 모드</div>
             <div class="toggle-switch" id="theme-toggle" onclick="toggleTheme()"></div>
           </div>
         </div>
@@ -1178,7 +1182,7 @@
     let selectedDayStr = "";
     let selectedRating = 0;
     let modalGoalsState = [];
-    let reportChartMode = 'study'; // 'study' | 'sleep'
+    let reportChartMode = 'study';
 
     function limit2(el) {
       if (el.value.length > 2) el.value = el.value.slice(0, 2);
@@ -1198,7 +1202,6 @@
       return (wakeTotal - sleepTotal + 1440) % 1440;
     }
 
-    /* 24시간제 <-> 12시간제 변환 헬퍼 */
     function to12Hour(h24) {
       const norm = ((h24 % 24) + 24) % 24;
       if (norm === 0) return { period: 'AM', h12: 12 };
@@ -1361,7 +1364,6 @@
       renderDdays();
     }
 
-    /* 설정: 일일 목표 관리 */
     function renderGlobalGoals() {
       const list = document.getElementById('global-goals-list');
       list.innerHTML = '';
@@ -1897,23 +1899,26 @@
           </select>
           <button class="icon-btn slot-del-btn" onclick="this.closest('.multi-slot-item').remove()">삭제</button>
         </div>
-        <div class="slot-bottom-row">
+        <div class="slot-time-line">
+          <span class="slot-line-label">시작</span>
           <select class="input-style slot-st-ampm">
             <option value="AM" ${stObj.period === 'AM' ? 'selected' : ''}>오전</option>
             <option value="PM" ${stObj.period === 'PM' ? 'selected' : ''}>오후</option>
           </select>
           <div class="slot-time-pair">
-            <input type="number" class="input-style num slot-sh" placeholder="시작" min="1" max="12" oninput="limit2(this)" value="${stObj.h12}">
+            <input type="number" class="input-style num slot-sh" placeholder="시" min="1" max="12" oninput="limit2(this)" value="${stObj.h12}">
             <span>:</span>
             <input type="number" class="input-style num slot-sm" min="0" max="59" oninput="limit2(this)" value="${smVal}">
           </div>
-          <span class="slot-tilde">~</span>
+        </div>
+        <div class="slot-time-line">
+          <span class="slot-line-label">종료</span>
           <select class="input-style slot-en-ampm">
             <option value="AM" ${enObj.period === 'AM' ? 'selected' : ''}>오전</option>
             <option value="PM" ${enObj.period === 'PM' ? 'selected' : ''}>오후</option>
           </select>
           <div class="slot-time-pair">
-            <input type="number" class="input-style num slot-eh" placeholder="종료" min="1" max="12" oninput="limit2(this)" value="${enObj.h12}">
+            <input type="number" class="input-style num slot-eh" placeholder="시" min="1" max="12" oninput="limit2(this)" value="${enObj.h12}">
             <span>:</span>
             <input type="number" class="input-style num slot-em" min="0" max="59" oninput="limit2(this)" value="${emVal}">
           </div>
