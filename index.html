@@ -3,8 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>STUDY LOG — 수험생 플래너</title>
-  <!-- 얇고 세련된 영문/숫자 폰트 (Outfit) & 한글 폰트 (Pretendard) -->
+  <title>ARCHIVES — 수험생 일정·공부 관리</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500&display=swap" rel="stylesheet">
@@ -45,4 +44,62 @@
       justify-content: center;
       height: 100vh;
       height: 100dvh;
-      color
+      color: var(--text-primary);
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 480px;
+      height: 100%;
+      background-color: var(--bg-main);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 0 30px rgba(0, 0, 0, 0.06);
+    }
+
+    header {
+      padding: 18px 20px 14px;
+      background-color: var(--bg-card);
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand-title {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 300;
+      font-size: 18px;
+      letter-spacing: 0.14em;
+      color: var(--text-primary);
+    }
+
+    .dday-badge {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 400;
+      font-size: 12px;
+      padding: 4px 10px;
+      border: 1px solid var(--text-primary);
+      border-radius: 20px;
+      letter-spacing: 0.04em;
+    }
+
+    main {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 16px 28px;
+    }
+
+    .tab-view {
+      display: none;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .tab-view.active {
+      display: flex;
+    }
+
+    .card {
